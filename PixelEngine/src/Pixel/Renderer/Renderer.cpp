@@ -36,17 +36,9 @@ namespace Pixel
 			//Set Uniforms
 			for (const Uniform& u : cmd.uniforms)
 			{
-				//TODO WTF? Make this more elegant
-				if (const bool* value = std::get_if<bool>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const i32* value = std::get_if<i32>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const f32* value = std::get_if<f32>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const glm::vec2* value = std::get_if<glm::vec2>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const glm::vec3* value = std::get_if<glm::vec3>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const glm::vec4* value = std::get_if<glm::vec4>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const glm::mat2* value = std::get_if<glm::mat2>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const glm::mat3* value = std::get_if<glm::mat3>(&u.value)) cmd.shader->setUniform(u.name, *value);
-				else if (const glm::mat4* value = std::get_if<glm::mat4>(&u.value)) cmd.shader->setUniform(u.name, *value);
-
+				std::visit([&](const auto& value) {
+					cmd.shader->setUniform(u.name, value);
+					}, u.value);
 			}
 
 			//Bind to Vertex Array

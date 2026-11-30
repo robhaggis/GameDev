@@ -13,7 +13,7 @@ LearnOpenGLLayer::~LearnOpenGLLayer()
 void LearnOpenGLLayer::OnAttach()
 {
     InitCamera(glm::vec3{ 0,0,3.0f }, glm::vec3{ 0,1,0 }, glm::vec3{ 0,0,-1.0f });
-    Pixel::Model* cube = new Pixel::Cube(*m_AssetManager, "cube", "flatColour", { "WoodContainer" });
+    Pixel::Model* cube = new Pixel::Cube(*m_AssetManager, "cube", "flatTexture", { "WoodContainer" });
    
     m_Models.push_back(cube);
 }
