@@ -19,6 +19,7 @@ public:
 
 private:
 	
-	std::vector<Pixel::Model*> m_Models;
-	//Pixel::Cube* m_Cube;
+	//std::vector<Pixel::Model*> m_Models;
+	Pixel::Model* m_Container;
+	Pixel::Model* m_LightCube;
 };

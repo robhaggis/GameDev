@@ -95,6 +95,7 @@ project "PixelEngine"
 
 	filter "system:windows"
 		cppdialect "C++17"
+		disablewarnings { "4251" }
 		staticruntime "Off"
 		systemversion "latest"
 

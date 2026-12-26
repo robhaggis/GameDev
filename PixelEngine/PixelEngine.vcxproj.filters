@@ -4,6 +4,9 @@
     <Filter Include="Pixel">
       <UniqueIdentifier>{2748E20D-935C-0ABF-5CDE-AD1EC8B106F0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Pixel\Models">
+      <UniqueIdentifier>{FA4728BB-E6AA-B75F-8F30-F0157B7283E2}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Pixel\Renderer">
       <UniqueIdentifier>{ADA71AD9-9975-0EDF-8209-7F056E76EA43}</UniqueIdentifier>
     </Filter>
@@ -40,8 +43,14 @@
     <ClInclude Include="src\Pixel\Log.h">
       <Filter>Pixel</Filter>
     </ClInclude>
+    <ClInclude Include="src\Pixel\Models\Cube.h">
+      <Filter>Pixel\Models</Filter>
+    </ClInclude>
     <ClInclude Include="src\Pixel\Models\Model.h">
-      <Filter>Pixel</Filter>
+      <Filter>Pixel\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Pixel\Renderer\RenderCommand.h">
+      <Filter>Pixel\Renderer</Filter>
     </ClInclude>
     <ClInclude Include="src\Pixel\Renderer\Renderer.h">
       <Filter>Pixel\Renderer</Filter>
@@ -62,8 +71,6 @@
       <Filter>Pixel</Filter>
     </ClInclude>
     <ClInclude Include="src\PixelPCH.h" />
-    <ClInclude Include="src\Pixel\Renderer\RenderCommand.h" />
-    <ClInclude Include="src\Pixel\Models\Cube.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pixel\Application.cpp">
@@ -82,7 +89,7 @@
       <Filter>Pixel</Filter>
     </ClCompile>
     <ClCompile Include="src\Pixel\Models\Model.cpp">
-      <Filter>Pixel</Filter>
+      <Filter>Pixel\Models</Filter>
     </ClCompile>
     <ClCompile Include="src\Pixel\Renderer\Renderer.cpp">
       <Filter>Pixel\Renderer</Filter>
@@ -100,12 +107,5 @@
       <Filter>Pixel</Filter>
     </ClCompile>
     <ClCompile Include="src\PixelPCH.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="src\Pixel\default.frag" />
-    <None Include="src\Pixel\default.vert" />
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="src\Pixel\default.png" />
   </ItemGroup>
 </Project>

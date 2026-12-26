@@ -55,6 +55,7 @@ namespace Pixel
 			else
 			{
 				PIX_CORE_FATAL("Default Shader Not Found");
+				return nullptr;
 			}
 		}
 	}
@@ -69,7 +70,6 @@ namespace Pixel
 		else
 		{
 			PIX_CORE_WARN("Could not find shader with name {0}. No Deletion Occured", name);
-			return;
 		}
 	}
 
@@ -104,16 +104,21 @@ namespace Pixel
 		}
 		else
 		{
-			PIX_CORE_WARN("Could not find texture with name {0}. Returning Default Texture", name);
-			auto def = m_TexturePool->find("defaultTexture");
-			if (def != m_TexturePool->end())
+			if (name != "") //Assume that if a name isn't provided, user does not want a texture
 			{
-				return def->second;
+				PIX_CORE_WARN("Could not find texture with name {0}. Returning Default Texture", name);
+				auto def = m_TexturePool->find("defaultTexture");
+				if (def != m_TexturePool->end())
+				{
+					return def->second;
+				}
+				else
+				{
+					PIX_CORE_FATAL("Default Texture Not Found");
+					return nullptr;
+				}
 			}
-			else
-			{
-				PIX_CORE_FATAL("Default Texture Not Found");
-			}
+			
 		}
 	}
 	void AssetManager::deleteTexture(std::string name)
@@ -127,7 +132,6 @@ namespace Pixel
 		else
 		{
 			PIX_CORE_WARN("Could not find Texture with name {0}. No Deletion Occured", name);
-			return;
 		}
 	}
 

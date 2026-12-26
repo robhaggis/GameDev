@@ -10,7 +10,9 @@ enum CameraMovement
 	FORWARD,
 	BACKWARD,
 	LEFT,
-	RIGHT
+	RIGHT,
+	UP,
+	DOWN
 };
 
 //Default Camera Values
@@ -65,6 +67,7 @@ class PIXEL_API Camera
 
 			glm::vec3 forward = m_CamFront;
 			glm::vec3 right = m_CamRight;
+			glm::vec3 up = m_CamUp;
 
 			if (lockCameraYMovement)
 			{
@@ -78,6 +81,8 @@ class PIXEL_API Camera
 			if (direction == BACKWARD) m_CamPos -= forward * velocity;
 			if (direction == LEFT)     m_CamPos -= right * velocity;
 			if (direction == RIGHT)    m_CamPos += right * velocity;
+			if (direction == UP)	   m_CamPos += up * velocity;
+			if (direction == DOWN)	   m_CamPos -= up * velocity;
 		}
 
 		void ProcessMouseMovement(float xoffset, float yoffset, bool constrainPitch = true)

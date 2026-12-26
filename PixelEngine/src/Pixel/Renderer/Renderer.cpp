@@ -24,6 +24,7 @@ namespace Pixel
 		for (const RenderCommand& cmd : m_RenderQueue)
 		{
 			//Bind to model shader
+			//TODO: Sort renderqueue by ShaderID? by VAOID and draw instanced?
 			glUseProgram(cmd.shader->ID());
 
 			//Set Textures
@@ -43,7 +44,6 @@ namespace Pixel
 
 			//Bind to Vertex Array
 			glBindVertexArray(cmd.VAO);
-
 			glDrawElements(GL_TRIANGLES, cmd.indicesCount, GL_UNSIGNED_INT, 0);
 		}
 

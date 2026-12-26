@@ -2,13 +2,11 @@
 out vec4 FragColour;
 
 //RGb Colour Data
-uniform float rVal;
-uniform float gVal;
-uniform float bVal;
+uniform vec3 colourIn;
 
 void main()
 {
-	FragColour = vec4(rVal, gVal, bVal, 1.0);
+	FragColour = vec4(colourIn, 1.0);
 }
 
 

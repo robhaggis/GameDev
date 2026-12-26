@@ -12,39 +12,42 @@ LearnOpenGLLayer::~LearnOpenGLLayer()
 
 void LearnOpenGLLayer::OnAttach()
 {
-    InitCamera(glm::vec3{ 0,0,3.0f }, glm::vec3{ 0,1,0 }, glm::vec3{ 0,0,-1.0f });
-    Pixel::Model* cube = new Pixel::Cube(*m_AssetManager, "cube", "flatTexture", { "WoodContainer" });
-   
-    m_Models.push_back(cube);
+    InitCamera(glm::vec3{ -1.0f,0.5f,5.0f }, glm::vec3{ 0,1,0 }, glm::vec3{ 0,0,-1.0f });
+    
+    m_Container = new Pixel::Cube(*m_AssetManager, "cube", "basicLighting", { "" });
+
+    m_LightCube = new Pixel::Cube(*m_AssetManager, "cube", "flatColour", { "" });
 }
 
 void LearnOpenGLLayer::OnUpdate()
 {
-    Pixel::RenderCommand rc;
-    for (const Pixel::Model* m : m_Models)
-    {
-        //Render the cube at the origin
-        glm::mat4 transform = glm::mat4(1.0f);
-        transform = glm::translate(transform, glm::vec3{ 0,0,0 });
-
-        //Build the render command
-        //Vertex Data
-        rc.VAO = m->m_VAO;
-        rc.indicesCount = m->m_IndicesCount;
-        //Shader
-        rc.shader = m->m_Shader;
-        //Uniforms
-        rc.uniforms.push_back({ "model" ,transform });
-        rc.uniforms.push_back({ "projection", m_Camera->getProjectionMatrix(Pixel::APP_WIDTH, Pixel::APP_HEIGHT) });
-        rc.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
-        rc.uniforms.push_back({ "rVal", 0.35f });
-        rc.uniforms.push_back({ "gVal", 0.16f });
-        rc.uniforms.push_back({ "bVal", 0.84f });
-        //Textures
-        rc.textureIDs = m->m_Textures;
-
-        m_Renderer->submit(rc);
-    }
+  //Render Container
+    Pixel::RenderCommand containerRC;
+    glm::mat4 transform = glm::mat4(1.0f);
+    transform = glm::translate(transform, glm::vec3{ 0, 0, 0 });
+    containerRC.VAO = m_Container->m_VAO;
+    containerRC.indicesCount = m_Container->m_IndicesCount;
+    containerRC.shader = m_Container->m_Shader;
+    containerRC.uniforms.push_back({ "model" ,transform });
+    containerRC.uniforms.push_back({ "projection", m_Camera->getProjectionMatrix(Pixel::APP_WIDTH, Pixel::APP_HEIGHT) });
+    containerRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
+    containerRC.uniforms.push_back({ "objectColour", glm::vec3{ 1.0f, 0.5f, 0.31f } });
+    containerRC.uniforms.push_back({ "lightColour", glm::vec3{ 1.0f, 1.0f, 1.0f } });
+    m_Renderer->submit(containerRC);
+      
+    //Render LightCube
+    Pixel::RenderCommand lightCubeRC;
+    transform = glm::mat4(1.0f);
+    transform = glm::translate(transform, glm::vec3{ 1.2f, 1.0f, 2.0f });
+    transform = glm::scale(transform, glm::vec3(0.2f));
+    lightCubeRC.VAO = m_LightCube->m_VAO;
+    lightCubeRC.indicesCount = m_LightCube->m_IndicesCount;
+    lightCubeRC.shader = m_LightCube->m_Shader;
+    lightCubeRC.uniforms.push_back({ "model" ,transform });
+    lightCubeRC.uniforms.push_back({ "projection", m_Camera->getProjectionMatrix(Pixel::APP_WIDTH, Pixel::APP_HEIGHT) });
+    lightCubeRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
+    lightCubeRC.uniforms.push_back({ "colourIn", glm::vec3{ 1.0f, 1.0f, 1.0f } });
+    m_Renderer->submit(lightCubeRC);
 
     //Send it!
     m_Renderer->flush();
@@ -52,11 +55,8 @@ void LearnOpenGLLayer::OnUpdate()
 
 void LearnOpenGLLayer::OnDetach()
 {
-    for (Pixel::Model* m : m_Models)
-    {
-        delete m;
-    }
-    m_Models.clear();
+    delete m_Container;
+    delete m_LightCube;
 }
 
 void LearnOpenGLLayer::processInput(Pixel::WindowData* inputs)
@@ -64,17 +64,11 @@ void LearnOpenGLLayer::processInput(Pixel::WindowData* inputs)
     //keyPresses
     if (inputs->isKeyPressed[GLFW_KEY_UP])
     {
-        for (Pixel::Model* m : m_Models)
-        {
-            m->setShader(m_AssetManager->getShader("flatTexture"));
-        }
+        
     }
     else if (inputs->isKeyPressed[GLFW_KEY_DOWN])
     {
-        for (Pixel::Model* m : m_Models)
-        {
-            m->setShader(m_AssetManager->getShader("flatColour"));
-        }
+        
     }
 
     //Mouse Click
@@ -87,6 +81,8 @@ void LearnOpenGLLayer::processInput(Pixel::WindowData* inputs)
     if (inputs->isKeyPressed[GLFW_KEY_S])m_Camera->ProcessKeyboard(CameraMovement::BACKWARD, inputs->deltaTime);    
     if (inputs->isKeyPressed[GLFW_KEY_A]) m_Camera->ProcessKeyboard(CameraMovement::LEFT, inputs->deltaTime);
     if (inputs->isKeyPressed[GLFW_KEY_D])m_Camera->ProcessKeyboard(CameraMovement::RIGHT, inputs->deltaTime);
+    if (inputs->isKeyPressed[GLFW_KEY_LEFT_SHIFT])m_Camera->ProcessKeyboard(CameraMovement::UP, inputs->deltaTime);
+    if (inputs->isKeyPressed[GLFW_KEY_LEFT_CONTROL])m_Camera->ProcessKeyboard(CameraMovement::DOWN, inputs->deltaTime);
     
     //Camera Look
     m_Camera->ProcessMouseMovement(inputs->mouseXOffset, inputs->mouseYOffset);

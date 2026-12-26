@@ -24,7 +24,7 @@ namespace Pixel
             }
             catch (const std::ifstream::failure& e)
             {
-                //PIX_CORE_ERROR("Couldn't read file at '{0}': {1}", filepath, e.what());
+                PIX_CORE_ERROR("Couldn't read file at '{0}': {1}", filepath, e.what());
             }
             return result;
 		}
