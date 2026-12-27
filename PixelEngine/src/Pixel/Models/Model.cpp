@@ -48,13 +48,20 @@ namespace Pixel
 		m_IndicesCount = indices.size();
 
 		//TODO Determine these vertex strides and indices etc at run time not hard coded like this
+		// 
+		
+		constexpr GLsizei stride = 6 * sizeof(f32);
 		//Position Attrib
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(f32), (void*)0);
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (void*)0);
 		glEnableVertexAttribArray(0);
 
-		// TexCoord attribute
-		glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(f32), (void*)(3 * sizeof(f32)));
+		//Normal Attrib
+		glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (void*)(3 * sizeof(f32)));
 		glEnableVertexAttribArray(1);
+
+		// TexCoord attribute
+		//glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, stride, (void*)(6 * sizeof(f32)));
+		//glEnableVertexAttribArray(2);
 
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
 		glBindVertexArray(0);

@@ -133,6 +133,8 @@ class PIXEL_API Camera
 			updateCameraVectors();
 		}
 
+		inline glm::vec3 getCamPos() { return m_CamPos; }
+
 	private:
 		glm::vec3 m_CamPos;
 		glm::vec3 m_CamFront;

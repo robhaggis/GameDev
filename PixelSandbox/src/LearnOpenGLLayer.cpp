@@ -17,6 +17,8 @@ void LearnOpenGLLayer::OnAttach()
     m_Container = new Pixel::Cube(*m_AssetManager, "cube", "basicLighting", { "" });
 
     m_LightCube = new Pixel::Cube(*m_AssetManager, "cube", "flatColour", { "" });
+
+    m_LightPos = glm::vec3{ 1.2f, 1.0f, 2.0f };
 }
 
 void LearnOpenGLLayer::OnUpdate()
@@ -33,12 +35,14 @@ void LearnOpenGLLayer::OnUpdate()
     containerRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
     containerRC.uniforms.push_back({ "objectColour", glm::vec3{ 1.0f, 0.5f, 0.31f } });
     containerRC.uniforms.push_back({ "lightColour", glm::vec3{ 1.0f, 1.0f, 1.0f } });
+    containerRC.uniforms.push_back({ "lightPos" , m_LightPos });
+    containerRC.uniforms.push_back({ "viewPos", m_Camera->getCamPos() });
     m_Renderer->submit(containerRC);
       
     //Render LightCube
     Pixel::RenderCommand lightCubeRC;
     transform = glm::mat4(1.0f);
-    transform = glm::translate(transform, glm::vec3{ 1.2f, 1.0f, 2.0f });
+    transform = glm::translate(transform, m_LightPos);
     transform = glm::scale(transform, glm::vec3(0.2f));
     lightCubeRC.VAO = m_LightCube->m_VAO;
     lightCubeRC.indicesCount = m_LightCube->m_IndicesCount;
@@ -47,6 +51,7 @@ void LearnOpenGLLayer::OnUpdate()
     lightCubeRC.uniforms.push_back({ "projection", m_Camera->getProjectionMatrix(Pixel::APP_WIDTH, Pixel::APP_HEIGHT) });
     lightCubeRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
     lightCubeRC.uniforms.push_back({ "colourIn", glm::vec3{ 1.0f, 1.0f, 1.0f } });
+
     m_Renderer->submit(lightCubeRC);
 
     //Send it!

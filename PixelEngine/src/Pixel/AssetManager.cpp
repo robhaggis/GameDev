@@ -96,7 +96,7 @@ namespace Pixel
 			PIX_CORE_WARN("Texture Pool not initialized");
 			return nullptr;
 		}
-
+		
 		auto it = m_TexturePool->find(name);
 		if (it != m_TexturePool->end())
 		{
