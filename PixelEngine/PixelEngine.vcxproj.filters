@@ -108,4 +108,11 @@
     </ClCompile>
     <ClCompile Include="src\PixelPCH.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="src\Pixel\default.frag" />
+    <None Include="src\Pixel\default.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="src\Pixel\default.png" />
+  </ItemGroup>
 </Project>

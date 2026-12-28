@@ -24,8 +24,10 @@ void LearnOpenGLLayer::OnAttach()
 void LearnOpenGLLayer::OnUpdate(Pixel::WindowData* inputData)
 {
     //Move Light
-    m_LightPos.x = 1.0f + sin(inputData->elapsedTime) * 2.0f;
-    m_LightPos.y = sin(inputData->elapsedTime / 2.0f) * 1.0f;
+    f32 t = inputData->elapsedTime;
+    m_LightPos.x = 1.0f + sin(t) * 2.0f;
+    m_LightPos.y = sin(t / 2.0f) * 1.0f;
+
     //Render Container
     Pixel::RenderCommand containerRC;
     glm::mat4 transform = glm::mat4(1.0f);
@@ -35,12 +37,33 @@ void LearnOpenGLLayer::OnUpdate(Pixel::WindowData* inputData)
     containerRC.VAO = m_Container->m_VAO;
     containerRC.indicesCount = m_Container->m_IndicesCount;
     containerRC.shader = m_Container->m_Shader;
+    
+    //View Space Transformations
     containerRC.uniforms.push_back({ "model" ,transform });
     containerRC.uniforms.push_back({ "projection", m_Camera->getProjectionMatrix(Pixel::APP_WIDTH, Pixel::APP_HEIGHT) });
     containerRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
-    containerRC.uniforms.push_back({ "objectColour", glm::vec3{ 1.0f, 0.5f, 0.31f } });
-    containerRC.uniforms.push_back({ "lightColour", glm::vec3{ 1.0f, 1.0f, 1.0f } });
-    containerRC.uniforms.push_back({ "lightPos" , m_LightPos });
+
+    //Lighting and Materials
+    containerRC.uniforms.push_back({ "mat.ambient", glm::vec3{ 1.0f, 0.5f, 0.31f } });
+    containerRC.uniforms.push_back({ "mat.diffuse", glm::vec3{1.0f, 0.5f, 0.31f }});
+    containerRC.uniforms.push_back({ "mat.specular", glm::vec3{0.5f, 0.5f, 0.5f }});
+    containerRC.uniforms.push_back({ "mat.shininess", 32.0f });
+
+
+    
+    glm::vec3 lightColour{
+        0.2f + 0.8f * (0.5f + 0.5f * sin(t)),
+        0.2f + 0.8f * (0.5f + 0.5f * sin(t + 2.094f)),
+        0.2f + 0.8f * (0.5f + 0.5f * sin(t + 4.189f))
+    };
+
+    glm::vec3 diffuseColour = lightColour * glm::vec3(0.5f);
+    glm::vec3 ambientColour= diffuseColour * glm::vec3(0.2f);
+
+    containerRC.uniforms.push_back({ "light.ambient", ambientColour });
+    containerRC.uniforms.push_back({ "light.diffuse", diffuseColour });
+    containerRC.uniforms.push_back({ "light.specular", glm::vec3{ 1.0f, 1.0f, 1.0f } });
+    containerRC.uniforms.push_back({ "light.pos" , m_LightPos });
     containerRC.uniforms.push_back({ "viewPos", m_Camera->getCamPos() });
     m_Renderer->submit(containerRC);
       
@@ -55,7 +78,7 @@ void LearnOpenGLLayer::OnUpdate(Pixel::WindowData* inputData)
     lightCubeRC.uniforms.push_back({ "model" ,transform });
     lightCubeRC.uniforms.push_back({ "projection", m_Camera->getProjectionMatrix(Pixel::APP_WIDTH, Pixel::APP_HEIGHT) });
     lightCubeRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
-    lightCubeRC.uniforms.push_back({ "colourIn", glm::vec3{ 1.0f, 1.0f, 1.0f } });
+    lightCubeRC.uniforms.push_back({ "colourIn", diffuseColour });
 
     m_Renderer->submit(lightCubeRC);
 

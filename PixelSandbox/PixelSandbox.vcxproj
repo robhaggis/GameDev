@@ -159,6 +159,18 @@
       <Project>{7D4C8C33-E901-0529-72F6-FEFFDEAAFB2C}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="res\shaders\basicLighting.frag" />
+    <None Include="res\shaders\basicLighting.vert" />
+    <None Include="res\shaders\flatColour.frag" />
+    <None Include="res\shaders\flatColour.vert" />
+    <None Include="res\shaders\flatTexture.frag" />
+    <None Include="res\shaders\flatTexture.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\textures\white.png" />
+    <Image Include="res\textures\WoodContainer.png" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
