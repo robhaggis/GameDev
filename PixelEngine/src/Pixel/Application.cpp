@@ -34,10 +34,12 @@ namespace Pixel
 			{
 				if (layer->isEnabled())
 				{
-					layer->OnUpdate();
 					layer->processInput(&m_InputData);
+					layer->OnUpdate(&m_InputData);
 				}
 			}
+			m_InputData.elapsedTime += m_InputData.deltaTime;
+			m_InputData.frameCount++;
 			m_Window->update();
 		}
 		m_isRunning = false;

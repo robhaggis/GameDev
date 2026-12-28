@@ -13,7 +13,7 @@ public:
 	~LearnOpenGLLayer();
 	
 	void OnAttach() override;
-	void OnUpdate() override;
+	void OnUpdate(Pixel::WindowData* inputData) override;
 	void OnDetach() override;
 	void processInput(Pixel::WindowData* inputs) override;
 

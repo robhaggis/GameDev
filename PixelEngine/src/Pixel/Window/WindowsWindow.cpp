@@ -73,7 +73,7 @@ namespace Pixel
 	{
 		//Frame timing
 		float currentFrame = static_cast<float>(glfwGetTime());
-		data->deltaTime = currentFrame - data->lastFrame;
+		data->deltaTime = currentFrame - data->elapsedTime;
 		data->lastFrame = currentFrame;
 
 		//Window Params
@@ -115,6 +115,11 @@ namespace Pixel
 			data->lastMouseY = data->mouseY;
 			//data->mouseXOffset *= data->mouseLookSensitivity;
 			//data->mouseYOffset *= data->mouseLookSensitivity;
+		}
+		else
+		{
+			data->mouseXOffset = 0.0f;
+			data->mouseYOffset = 0.0f;
 		}
 
 		data->mouseScrollOffset = m_MouseScrollOffset;

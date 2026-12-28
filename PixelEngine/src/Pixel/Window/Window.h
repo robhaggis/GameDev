@@ -15,6 +15,8 @@ namespace Pixel
 		//Frame timing
 		f32 deltaTime{};
 		f32 lastFrame{};
+		f32 elapsedTime{};
+		i64 frameCount{};		//Total frames since application startup
 		
 		//Keys
 		bool isKeyPressed[512]{};

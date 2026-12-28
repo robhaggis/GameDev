@@ -21,11 +21,16 @@ void LearnOpenGLLayer::OnAttach()
     m_LightPos = glm::vec3{ 1.2f, 1.0f, 2.0f };
 }
 
-void LearnOpenGLLayer::OnUpdate()
+void LearnOpenGLLayer::OnUpdate(Pixel::WindowData* inputData)
 {
-  //Render Container
+    //Move Light
+    m_LightPos.x = 1.0f + sin(inputData->elapsedTime) * 2.0f;
+    m_LightPos.y = sin(inputData->elapsedTime / 2.0f) * 1.0f;
+    //Render Container
     Pixel::RenderCommand containerRC;
     glm::mat4 transform = glm::mat4(1.0f);
+    transform = glm::rotate(transform, 1.0f + sin(inputData->elapsedTime), glm::vec3(1, 0, 1));
+    transform = glm::rotate(transform, sin(inputData->elapsedTime) / 2.0f, glm::vec3(0, 1, 1));
     transform = glm::translate(transform, glm::vec3{ 0, 0, 0 });
     containerRC.VAO = m_Container->m_VAO;
     containerRC.indicesCount = m_Container->m_IndicesCount;
