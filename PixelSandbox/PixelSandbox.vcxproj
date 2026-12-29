@@ -168,6 +168,8 @@
     <None Include="res\shaders\flatTexture.vert" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="res\textures\container2.png" />
+    <Image Include="res\textures\container2_specular.png" />
     <Image Include="res\textures\white.png" />
     <Image Include="res\textures\WoodContainer.png" />
   </ItemGroup>

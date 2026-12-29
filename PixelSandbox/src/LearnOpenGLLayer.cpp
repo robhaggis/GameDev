@@ -14,7 +14,7 @@ void LearnOpenGLLayer::OnAttach()
 {
     InitCamera(glm::vec3{ -1.0f,0.5f,5.0f }, glm::vec3{ 0,1,0 }, glm::vec3{ 0,0,-1.0f });
     
-    m_Container = new Pixel::Cube(*m_AssetManager, "cube", "basicLighting", { "" });
+    m_Container = new Pixel::Cube(*m_AssetManager, "cube", "basicLighting", { "container2", "container2_specular"});
 
     m_LightCube = new Pixel::Cube(*m_AssetManager, "cube", "flatColour", { "" });
 
@@ -37,6 +37,7 @@ void LearnOpenGLLayer::OnUpdate(Pixel::WindowData* inputData)
     containerRC.VAO = m_Container->m_VAO;
     containerRC.indicesCount = m_Container->m_IndicesCount;
     containerRC.shader = m_Container->m_Shader;
+    containerRC.textureIDs = m_Container->m_Textures;
     
     //View Space Transformations
     containerRC.uniforms.push_back({ "model" ,transform });
@@ -44,21 +45,23 @@ void LearnOpenGLLayer::OnUpdate(Pixel::WindowData* inputData)
     containerRC.uniforms.push_back({ "view", m_Camera->GetViewMatrix() });
 
     //Lighting and Materials
-    containerRC.uniforms.push_back({ "mat.ambient", glm::vec3{ 1.0f, 0.5f, 0.31f } });
-    containerRC.uniforms.push_back({ "mat.diffuse", glm::vec3{1.0f, 0.5f, 0.31f }});
+  
+    containerRC.uniforms.push_back({ "mat.diffuseTexture", 0 });
+    containerRC.uniforms.push_back({ "mat.specularTexture", 1 });
     containerRC.uniforms.push_back({ "mat.specular", glm::vec3{0.5f, 0.5f, 0.5f }});
     containerRC.uniforms.push_back({ "mat.shininess", 32.0f });
 
 
-    
-    glm::vec3 lightColour{
-        0.2f + 0.8f * (0.5f + 0.5f * sin(t)),
-        0.2f + 0.8f * (0.5f + 0.5f * sin(t + 2.094f)),
-        0.2f + 0.8f * (0.5f + 0.5f * sin(t + 4.189f))
-    };
+    glm::vec3 lightColour{ 1.0f };
+    //Disco Lighting
+    //lightColour = glm::vec3{{
+    //    0.2f + 0.8f * (0.5f + 0.5f * sin(t)),
+    //    0.2f + 0.8f * (0.5f + 0.5f * sin(t + 2.094f)),
+    //    0.2f + 0.8f * (0.5f + 0.5f * sin(t + 4.189f))
+    //};
 
-    glm::vec3 diffuseColour = lightColour * glm::vec3(0.5f);
-    glm::vec3 ambientColour= diffuseColour * glm::vec3(0.2f);
+    glm::vec3 diffuseColour = lightColour * glm::vec3(1.0f);
+    glm::vec3 ambientColour= diffuseColour * glm::vec3(1.0f);
 
     containerRC.uniforms.push_back({ "light.ambient", ambientColour });
     containerRC.uniforms.push_back({ "light.diffuse", diffuseColour });
